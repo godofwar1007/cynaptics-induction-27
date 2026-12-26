@@ -34,7 +34,7 @@ All models must be **trained from scratch**, without using pretrained weights in
 
 The following resources will be provided for this task:
 
-- **Labelled starter dataset:** A collection of campus images with their corresponding location labels. The dataset is provided as is. Participants are expected to inspect and prepare the data and create their own training and validation split.
+- **Labelled starter dataset:** A collection of campus images with their corresponding location labels. The dataset is provided as is. Participants are expected to inspect and prepare the data and create their own training and validation split. The starter dataset is available on [Hugging Face](https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027).
 
 - **Starter kit:** A template submission package and a local checker to test your submission format before you submit (see Section 7).
 
