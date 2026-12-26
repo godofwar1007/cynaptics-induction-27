@@ -1,0 +1,208 @@
+<p align="center">
+  <img src="assets/cynaptics_logo.jpg" alt="Cynaptics Club, IIT Indore" width="170">
+</p>
+
+<h1 align="center">Campus Location Classification</h1>
+
+<p align="center"><b>IIT Indore Induction Task</b></p>
+
+---
+
+**Contents**
+
+1. [Problem Statement](#1-problem-statement)
+2. [Provided Resources](#2-provided-resources)
+3. [Location Labels and Prediction Format](#3-location-labels-and-prediction-format)
+4. [Guidelines](#4-guidelines)
+5. [Rules](#5-rules)
+6. [Evaluation](#6-evaluation)
+7. [Submission Guidelines](#7-submission-guidelines)
+
+---
+
+## 1. Problem Statement
+
+Build an image classification model that recognises locations on the IIT Indore campus. Given a single photograph, your model must identify which of the **26 predefined campus locations** it shows and return the corresponding location label.
+
+You will receive a labelled starter dataset containing campus photographs and their location labels. Use this dataset to develop a model that can correctly classify previously unseen images, including photographs taken from different viewpoints or under different lighting conditions.
+
+All models must be **trained from scratch**, without using pretrained weights in any form. The complete list of location labels and the required prediction format are provided in Section 3.
+
+---
+
+## 2. Provided Resources
+
+The following resources will be provided for this task:
+
+- **Labelled starter dataset:** A collection of campus images with their corresponding location labels. The dataset is provided as is. Participants are expected to inspect and prepare the data and create their own training and validation split.
+
+- **Starter kit:** A template submission package and a local checker to test your submission format before you submit (see Section 7).
+
+A **hidden test set** will be retained by the organisers for evaluation and will not be shared with participants.
+
+---
+
+## 3. Location Labels and Prediction Format
+
+Your model should classify each image into one of the following 26 labels:
+
+| No. | Location label | No. | Location label |
+| ---: | --- | ---: | --- |
+| 1 | `abhinandan_bhawan` | 14 | `lhc` |
+| 2 | `athletic_track` | 15 | `lrc` |
+| 3 | `campus_temple` | 16 | `main_gate` |
+| 4 | `central_dining_hall` | 17 | `mandapam` |
+| 5 | `central_workshop` | 18 | `nalanda` |
+| 6 | `citc` | 19 | `outdoor_courts` |
+| 7 | `cricket_ground` | 20 | `outlets` |
+| 8 | `ev_shed` | 21 | `pod` |
+| 9 | `guest_house` | 22 | `shaded_walkway` |
+| 10 | `health_centre` | 23 | `sic` |
+| 11 | `hostel` | 24 | `sports_complex` |
+| 12 | `kendriya_vidyalaya` | 25 | `suvidha_bhawan` |
+| 13 | `lake` | 26 | `swimming_pool` |
+
+### Prediction requirements
+
+You may use multiple models to make predictions, but your final submission must return **exactly one label per image**, as a string written exactly as listed in the table above, in the same order as the images. Any other output fails the submission. The submission interface is described in Section 7.
+
+---
+
+## 4. Guidelines
+
+You have been given a starter dataset to begin your training runs. However, the starter dataset alone is not enough to achieve good accuracy on the test set, so you should explore other sources from which you can collect more data and add it to your dataset. Data curation is an integral part of this task, so give it proper attention.
+
+Start with a baseline CNN architecture and keep improving on it by trying out different architectures and experimenting with different training techniques. Study the cases where your model currently fails, and try to improve its performance on those classes through better data, a better architecture, or both.
+
+Record every experiment you perform, including the one you finally submit. For each experiment, provide a detailed analysis of the failure cases and explain how you addressed them. These experiments and analyses should be documented in `experiments.md` in your submission. You must also submit the final dataset on which your submitted model was trained.
+
+---
+
+## 5. Rules
+
+1. You must train your CNN from scratch, without using pretrained weights of any kind. You are not allowed to fine-tune any pretrained classification model for this task. Use of any pretrained model will lead to **immediate disqualification**.
+
+2. You are allowed to add more data beyond the starter dataset provided to you, and you are free to change the starter dataset, including cleaning, relabelling and augmenting it. You must clearly state every change and addition you have made to the dataset, and submit the final dataset on which you trained your model. **Your training must be reproducible** using the final dataset you submit (fix the random seed if required).
+
+3. **Do not attempt to access, collect or reconstruct the hidden test set or its labels.** Any such attempt will lead to disqualification.
+
+4. **Do not share your code or results with other participants.** You are free to discuss training strategies and ideas for improving your model, but you must not share code with each other. If multiple participants are found to have identical submissions, a penalty will be imposed on them.
+
+5. Do not be discouraged by your rank on the leaderboard. The leaderboard is there only to show you how far others have improved their models. Its purpose is to motivate you to try different training and data-curation methods to improve your accuracy.
+
+---
+
+## 6. Evaluation
+
+Submissions are evaluated on a **hidden test set** of campus images held by the organisers. The test images and their labels are not shared at any point. Use your own validation split from the starter dataset to measure progress.
+
+### How a submission is evaluated
+
+1. You upload your submission package (see Submission Guidelines) through the induction platform or the `cynaptics` CLI.
+2. The server validates the package, installs the packages listed in `requirements.txt` into a fresh environment, and loads your model once through `Predictor(weights_dir, device)`.
+3. The hidden test images are passed to `predict(images)` in batches, as RGB PIL images at their original resolution. Your code must return exactly one label per image, in the same order.
+4. Your predictions are compared with the ground-truth labels, and your score is posted to the leaderboard.
+
+### Metric
+
+The leaderboard ranks submissions by **top-1 accuracy** on the hidden test set: the percentage of test images whose predicted label matches the true label.
+
+If `predict` returns a label that is not one of the 26 labels in Section 3, or a list whose length differs from the number of images, the run stops and the submission fails with no score.
+
+### Leaderboard
+
+- The leaderboard shows your best-scoring accepted submission.
+- Avoid tuning your model to the leaderboard; use your own validation split for model selection.
+
+### Runtime environment and limits
+
+| Item | Limit |
+|---|---|
+| Hardware | Single GPU, up to 16 GB memory (passed to you as `device`) |
+| Python | 3.12 |
+| Total run time | 15 minutes for the full test set, including model loading |
+| Network access | None during evaluation |
+| Temporary files | Only under `/tmp` |
+| Accepted submissions | 3 per rolling 24 hours, one in progress at a time |
+
+A submission that fails to import, load, run within the limits, or return valid labels is marked as failed and receives no score. Failures caused by your code still count towards your submission quota. Resubmitting an identical package is rejected without using your quota.
+
+---
+
+## 7. Submission Guidelines
+
+### Submission package
+
+Submit a single `submission.zip` with the following structure:
+
+```
+submission.zip
+├── manifest.yaml
+├── predictor.py
+├── requirements.txt
+├── weights/
+└── src/          # optional
+```
+
+| File | Requirement |
+|---|---|
+| `manifest.yaml` | Must follow `manifest.schema.json`. Fields: `schema_version: 1`, `framework` (`pytorch`, `tensorflow` or `onnx`), `weights` (a path inside `weights/`), `input_size` (`[height, width]`), and `description` (at most 500 characters). |
+| `predictor.py` | Defines the `Predictor` class described below. |
+| `requirements.txt` | Every package your code needs. Pin versions where possible. |
+| `weights/` | Your trained weights only (`.pt`, `.pth`, `.ckpt`, `.safetensors`, `.onnx`, `.h5`, `.keras` or `.bin`). |
+| `src/` | Optional helper modules, such as your model definition. |
+
+**Package limits:** 300 MB compressed, 1,500 MB uncompressed, 500 MB of weights, and at most 200 entries (files and folders). The package must not contain datasets, notebooks, nested archives, symbolic links or absolute paths. Allowed file types are source code (`.py`), configuration and text files (`.txt`, `.yaml`, `.yml`, `.json`, `.md`), and the weight formats listed above.
+
+### Predictor interface
+
+```python
+class Predictor:
+    def __init__(self, weights_dir: str, device: str):
+        # Load your model once from weights_dir and move it to device.
+        ...
+
+    def predict(self, images: list) -> list[str]:
+        # images: a list of RGB PIL images at their original size.
+        # Return one label from Section 3 per image, in the same order.
+        ...
+```
+
+- Do all preprocessing (resizing, normalisation and so on) inside `predict`.
+- Use the `device` you are given. Make no network calls.
+- Return plain label strings, exactly as listed in Section 3.
+
+### Before you submit
+
+1. Download and extract the starter kit.
+2. Run the checker on your submission folder, and again on the final zip:
+   ```
+   python check_submission.py submission
+   ```
+   The checker tests the package format, the `Predictor` interface, and estimated memory and run time on your CPU. A passing check does not guarantee a score; your official result comes from the hidden GPU evaluation.
+3. Submit through the platform, or from the terminal after installing the `cynaptics` CLI with the command given on the induction platform:
+   ```
+   cynaptics login
+   cynaptics init
+   cynaptics submit ./submission
+   cynaptics leaderboard
+   ```
+
+### Report and dataset
+
+Alongside your final model, submit the following:
+
+- **`experiments.md`:** a record of every experiment you ran, including the submitted one. For each experiment, include:
+  - the data used (sources, size, class distribution, and any cleaning or relabelling)
+  - the architecture and training setup (optimiser, learning rate, epochs, augmentation, image size and seed)
+  - validation accuracy, overall and per class
+  - an analysis of the failure cases (which classes and image types fail, and why)
+  - what you changed in response, and whether it helped
+- **Final dataset:** the exact dataset your submitted model was trained on, with a file listing every image and its label and stating which images came from the starter dataset and which you added (with their sources).
+- **Training code:** the code needed to reproduce your submitted weights from the final dataset, with the random seed fixed.
+
+`experiments.md` and the training code may go in the submission package. **Do not put the dataset in the package**: submit it as a link (Google Drive or Hugging Face) in `experiments.md`. Submission format: `[TBD]`.
+
+### Final submission
+
+Your **best-scoring accepted submission** on the leaderboard is treated as your final model. Your report, dataset and training code must correspond to that submission. If the organisers cannot reproduce your submitted results from your dataset and code, the submission may be disqualified.
