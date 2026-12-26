@@ -107,7 +107,9 @@ Submissions are evaluated on a **hidden test set** of campus images held by the 
 
 The leaderboard ranks submissions by **top-1 accuracy** on the hidden test set: the percentage of test images whose predicted label matches the true label.
 
-If `predict` returns a label that is not one of the 26 labels in Section 3, or a list whose length differs from the number of images, the run stops and the submission fails with no score.
+If `predict` returns a label that is not one of the classes, or a list whose length differs from the number of images, the run stops and the submission fails with no score.
+`predict` must return exactly one label per image, as a string, in the same order as the images. Any other output fails the submission.
+
 
 ### Leaderboard
 
