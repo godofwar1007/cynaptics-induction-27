@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cynaptics_logo.jpg" alt="Cynaptics Club, IIT Indore" width="170">
+  <img src="../assets/cynaptics_logo.jpg" alt="Cynaptics Club, IIT Indore" width="170">
 </p>
 
 <h1 align="center">Campus Location Classification</h1>

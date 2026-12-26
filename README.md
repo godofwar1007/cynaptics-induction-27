@@ -8,7 +8,7 @@ Inductions for **Cynaptics**, the AI/ML club of IIT Indore. There are two tasks 
 
 Build a model that identifies which of 26 IIT Indore campus locations a photograph shows. Only CNN-based architectures are allowed, trained from scratch.
 
-- [Problem statement](Problem_Statement.md): rules, evaluation and submission format
+- [Problem statement](task1/README.md): rules, evaluation and submission format
 - [Starter dataset](https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027): labelled campus photographs, on Hugging Face
 - [Starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip): submission template and local checker
 
