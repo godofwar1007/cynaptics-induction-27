@@ -26,7 +26,7 @@ Build an image classification model that recognises locations on the IIT Indore 
 
 You will receive a labelled starter dataset containing campus photographs and their location labels. Use this dataset to develop a model that can correctly classify previously unseen images, including photographs taken from different viewpoints or under different lighting conditions.
 
-All models must be **trained from scratch**, without using pretrained weights in any form. The complete list of location labels and the required prediction format are provided in Section 3.
+Only **CNN-based neural networks** are allowed, and all models must be **trained from scratch**, without using pretrained weights in any form. The complete list of location labels and the required prediction format are provided in Section 3.
 
 ---
 
@@ -36,7 +36,7 @@ The following resources will be provided for this task:
 
 - **Labelled starter dataset:** A collection of campus images with their corresponding location labels. The dataset is provided as is. Participants are expected to inspect and prepare the data and create their own training and validation split. The starter dataset is available on [Hugging Face](https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027).
 
-- **Starter kit:** A template submission package and a local checker to test your submission format before you submit (see Section 7).
+- **Starter kit:** A template submission package and a local checker to test your submission format before you submit (see Section 7). It can be downloaded from the [induction platform](https://cynaptics-iitindore.vercel.app/induction).
 
 A **hidden test set** will be retained by the organisers for evaluation and will not be shared with participants.
 
@@ -72,7 +72,7 @@ You may use multiple models to make predictions, but your final submission must 
 
 You have been given a starter dataset to begin your training runs. However, the starter dataset alone is not enough to achieve good accuracy on the test set, so you should explore other sources from which you can collect more data and add it to your dataset. Data curation is an integral part of this task, so give it proper attention.
 
-Start with a baseline CNN architecture and keep improving on it by trying out different architectures and experimenting with different training techniques. Study the cases where your model currently fails, and try to improve its performance on those classes through better data, a better architecture, or both.
+Start with a baseline CNN architecture and keep improving on it by trying out different CNN-based architectures and experimenting with different training techniques. Study the cases where your model currently fails, and try to improve its performance on those classes through better data, a better architecture, or both.
 
 Record every experiment you perform, including the one you finally submit. For each experiment, provide a detailed analysis of the failure cases and explain how you addressed them. These experiments and analyses should be documented in `experiments.md` in your submission. You must also submit the final dataset on which your submitted model was trained.
 
@@ -80,15 +80,17 @@ Record every experiment you perform, including the one you finally submit. For e
 
 ## 5. Rules
 
-1. You must train your CNN from scratch, without using pretrained weights of any kind. You are not allowed to fine-tune any pretrained classification model for this task. Use of any pretrained model will lead to **immediate disqualification**.
+1. **Only CNN-based neural network architectures are allowed.** Other model families, such as vision transformers, may not be used.
 
-2. You are allowed to add more data beyond the starter dataset provided to you, and you are free to change the starter dataset, including cleaning, relabelling and augmenting it. You must clearly state every change and addition you have made to the dataset, and submit the final dataset on which you trained your model. **Your training must be reproducible** using the final dataset you submit (fix the random seed if required).
+2. **You must train your CNN from scratch, without using pretrained weights of any kind.** You are not allowed to fine-tune any pretrained classification model for this task. **Use of pretrained models is not allowed.**
 
-3. **Do not attempt to access, collect or reconstruct the hidden test set or its labels.** Any such attempt will lead to disqualification.
+3. You are allowed to add more data beyond the starter dataset provided to you, and you are free to change the starter dataset, including cleaning, relabelling and augmenting it. You must clearly state every change and addition you have made to the dataset, and submit the final dataset on which you trained your model. **Your training must be reproducible** using the final dataset you submit (fix the random seed if required).
 
-4. **Do not share your code or results with other participants.** You are free to discuss training strategies and ideas for improving your model, but you must not share code with each other. If multiple participants are found to have identical submissions, a penalty will be imposed on them.
+4. **Do not attempt to access or collect the hidden test set or its labels.** Any such attempt will lead to disqualification.
 
-5. Do not be discouraged by your rank on the leaderboard. The leaderboard is there only to show you how far others have improved their models. Its purpose is to motivate you to try different training and data-curation methods to improve your accuracy.
+5. **Do not share your code or results with other participants.** You are free to discuss training strategies and ideas for improving your model, but you must not share code with each other. If multiple participants are found to have identical submissions, a penalty will be imposed on them.
+
+6. Do not be discouraged by your rank on the leaderboard. The leaderboard is there only to show you how far others have improved their models. Its purpose is to motivate you to try different training and data-curation methods to improve your accuracy.
 
 ---
 
@@ -98,7 +100,7 @@ Submissions are evaluated on a **hidden test set** of campus images held by the 
 
 ### How a submission is evaluated
 
-1. You upload your submission package (see Submission Guidelines) through the induction platform or the `cynaptics` CLI.
+1. You upload your submission package (see Submission Guidelines) through the [induction platform](https://cynaptics-iitindore.vercel.app/induction/submit) or the `cynaptics` CLI.
 2. The server validates the package, installs the packages listed in `requirements.txt` into a fresh environment, and loads your model once through `Predictor(weights_dir, device)`.
 3. The hidden test images are passed to `predict(images)` in batches, as RGB PIL images at their original resolution. Your code must return exactly one label per image, in the same order.
 4. Your predictions are compared with the ground-truth labels, and your score is posted to the leaderboard.
@@ -176,13 +178,13 @@ class Predictor:
 
 ### Before you submit
 
-1. Download and extract the starter kit.
+1. Download and extract the [starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip) from the [induction platform](https://cynaptics-iitindore.vercel.app/induction).
 2. Run the checker on your submission folder, and again on the final zip:
    ```
    python check_submission.py submission
    ```
    The checker tests the package format, the `Predictor` interface, and estimated memory and run time on your CPU. A passing check does not guarantee a score; your official result comes from the hidden GPU evaluation.
-3. Submit through the platform, or from the terminal after installing the `cynaptics` CLI with the command given on the induction platform:
+3. Submit through the platform, or from the terminal after installing the `cynaptics` CLI as described in the [platform guide](https://cynaptics-iitindore.vercel.app/induction/guide):
    ```
    cynaptics login
    cynaptics init

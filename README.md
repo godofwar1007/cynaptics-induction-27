@@ -14,6 +14,12 @@
 
 The full problem statement, rules, evaluation and submission guidelines are in [`Problem_Statement.md`](Problem_Statement.md).
 
+## Induction Platform
+
+The starter kit, submission guide, submission portal and leaderboard are all on the **[Cynaptics induction platform](https://cynaptics-iitindore.vercel.app/induction)**.
+
+[Overview](https://cynaptics-iitindore.vercel.app/induction) · [Guide](https://cynaptics-iitindore.vercel.app/induction/guide) · [Submit](https://cynaptics-iitindore.vercel.app/induction/submit) · [Leaderboard](https://cynaptics-iitindore.vercel.app/induction/leaderboard)
+
 ## Starter Dataset
 
 The labelled starter dataset is available on Hugging Face:
