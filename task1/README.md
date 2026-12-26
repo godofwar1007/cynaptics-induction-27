@@ -1,24 +1,14 @@
+<img src="../assets/task1-banner.svg" alt="Task 1: Campus Location Classification" width="100%">
+
 <p align="center">
-  <img src="../assets/cynaptics_logo.jpg" alt="Cynaptics Club, IIT Indore" width="170">
+  <a href="https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027"><img src="../assets/buttons/dataset.svg" alt="Starter dataset" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip"><img src="../assets/buttons/starter-kit.svg" alt="Starter kit" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/guide"><img src="../assets/buttons/guide.svg" alt="Guide" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/submit"><img src="../assets/buttons/submit.svg" alt="Submit" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/leaderboard"><img src="../assets/buttons/leaderboard.svg" alt="Leaderboard" width="19%"></a>
 </p>
 
-<h1 align="center">Campus Location Classification</h1>
-
-<p align="center"><b>IIT Indore Induction Task</b></p>
-
----
-
-**Contents**
-
-1. [Problem Statement](#1-problem-statement)
-2. [Provided Resources](#2-provided-resources)
-3. [Location Labels and Prediction Format](#3-location-labels-and-prediction-format)
-4. [Guidelines](#4-guidelines)
-5. [Rules](#5-rules)
-6. [Evaluation](#6-evaluation)
-7. [Submission Guidelines](#7-submission-guidelines)
-
----
+**Deadline: 12th January, EOD** · [All inductions](../README.md)
 
 ## 1. Problem Statement
 
@@ -26,9 +16,19 @@ Build an image classification model that recognises locations on the IIT Indore 
 
 You will receive a labelled starter dataset containing campus photographs and their location labels. Use this dataset to develop a model that can correctly classify previously unseen images, including photographs taken from different viewpoints or under different lighting conditions.
 
-Only **CNN-based neural networks** are allowed, and all models must be **trained from scratch**, without using pretrained weights in any form. The complete list of location labels and the required prediction format are provided in Section 3.
+<table>
+<tr>
+<td>
 
----
+<img src="../assets/labels/important.svg" alt="Important" height="32">
+
+Only **CNN-based neural networks** are allowed, and all models must be **trained from scratch**, without using pretrained weights in any form.
+
+</td>
+</tr>
+</table>
+
+The complete list of location labels and the required prediction format are provided in [Section 3](#3-location-labels-and-prediction-format).
 
 ## 2. Provided Resources
 
@@ -36,11 +36,9 @@ The following resources will be provided for this task:
 
 - **Labelled starter dataset:** A collection of campus images with their corresponding location labels. The dataset is provided as is. Participants are expected to inspect and prepare the data and create their own training and validation split. The starter dataset is available on [Hugging Face](https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027).
 
-- **Starter kit:** A template submission package and a local checker to test your submission format before you submit (see Section 7). It can be downloaded from the [induction platform](https://cynaptics-iitindore.vercel.app/induction).
+- **Starter kit:** A template submission package and a local checker to test your submission format before you submit (see [Section 7](#7-submission-guidelines)). It can be downloaded from the [induction platform](https://cynaptics-iitindore.vercel.app/induction).
 
 A **hidden test set** will be retained by the organisers for evaluation and will not be shared with participants.
-
----
 
 ## 3. Location Labels and Prediction Format
 
@@ -64,9 +62,7 @@ Your model should classify each image into one of the following 26 labels:
 
 ### Prediction requirements
 
-You may use multiple models to make predictions, but your final submission must return **exactly one label per image**, as a string written exactly as listed in the table above, in the same order as the images. Any other output fails the submission. The submission interface is described in Section 7.
-
----
+You may use multiple models to make predictions, but your final submission must return **exactly one label per image**, as a string written exactly as listed in the table above, in the same order as the images. Any other output fails the submission. The submission interface is described in [Section 7](#7-submission-guidelines).
 
 ## 4. Guidelines
 
@@ -75,8 +71,6 @@ You have been given a starter dataset to begin your training runs. However, the 
 Start with a baseline CNN architecture and keep improving on it by trying out different CNN-based architectures and experimenting with different training techniques. Study the cases where your model currently fails, and try to improve its performance on those classes through better data, a better architecture, or both.
 
 Record every experiment you perform, including the one you finally submit. For each experiment, provide a detailed analysis of the failure cases and explain how you addressed them. These experiments and analyses should be documented in `experiments.md` in your submission. You must also submit the final dataset on which your submitted model was trained.
-
----
 
 ## 5. Rules
 
@@ -92,15 +86,13 @@ Record every experiment you perform, including the one you finally submit. For e
 
 6. Do not be discouraged by your rank on the leaderboard. The leaderboard is there only to show you how far others have improved their models. Its purpose is to motivate you to try different training and data-curation methods to improve your accuracy.
 
----
-
 ## 6. Evaluation
 
 Submissions are evaluated on a **hidden test set** of campus images held by the organisers. The test images and their labels are not shared at any point. Use your own validation split from the starter dataset to measure progress.
 
 ### How a submission is evaluated
 
-1. You upload your submission package (see Submission Guidelines) through the [induction platform](https://cynaptics-iitindore.vercel.app/induction/submit) or the `cynaptics` CLI.
+1. You upload your submission package (see [Submission Guidelines](#7-submission-guidelines)) through the [induction platform](https://cynaptics-iitindore.vercel.app/induction/submit) or the `cynaptics` CLI.
 2. The server validates the package, installs the packages listed in `requirements.txt` into a fresh environment, and loads your model once through `Predictor(weights_dir, device)`.
 3. The hidden test images are passed to `predict(images)` in batches, as RGB PIL images at their original resolution. Your code must return exactly one label per image, in the same order.
 4. Your predictions are compared with the ground-truth labels, and your score is posted to the leaderboard.
@@ -109,9 +101,17 @@ Submissions are evaluated on a **hidden test set** of campus images held by the 
 
 The leaderboard ranks submissions by **top-1 accuracy** on the hidden test set: the percentage of test images whose predicted label matches the true label.
 
-If `predict` returns a label that is not one of the classes, or a list whose length differs from the number of images, the run stops and the submission fails with no score.
-`predict` must return exactly one label per image, as a string, in the same order as the images. Any other output fails the submission.
+<table>
+<tr>
+<td>
 
+<img src="../assets/labels/warning.svg" alt="Warning" height="32">
+
+If `predict` returns a label that is not one of the classes, or a list whose length differs from the number of images, the run stops and the submission fails with no score. `predict` must return exactly one label per image, as a string, in the same order as the images. Any other output fails the submission.
+
+</td>
+</tr>
+</table>
 
 ### Leaderboard
 
@@ -131,15 +131,13 @@ If `predict` returns a label that is not one of the classes, or a list whose len
 
 A submission that fails to import, load, run within the limits, or return valid labels is marked as failed and receives no score. Failures caused by your code still count towards your submission quota. Resubmitting an identical package is rejected without using your quota.
 
----
-
 ## 7. Submission Guidelines
 
 ### Submission package
 
 Submit a single `submission.zip` with the following structure:
 
-```
+```text
 submission.zip
 ├── manifest.yaml
 ├── predictor.py
@@ -174,18 +172,18 @@ class Predictor:
 
 - Do all preprocessing (resizing, normalisation and so on) inside `predict`.
 - Use the `device` you are given. Make no network calls.
-- Return plain label strings, exactly as listed in Section 3.
+- Return plain label strings, exactly as listed in [Section 3](#3-location-labels-and-prediction-format).
 
 ### Before you submit
 
 1. Download and extract the [starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip) from the [induction platform](https://cynaptics-iitindore.vercel.app/induction).
 2. Run the checker on your submission folder, and again on the final zip:
-   ```
+   ```bash
    python check_submission.py submission
    ```
    The checker tests the package format, the `Predictor` interface, and estimated memory and run time on your CPU. A passing check does not guarantee a score; your official result comes from the hidden GPU evaluation.
 3. Submit through the platform, or from the terminal after installing the `cynaptics` CLI as described in the [platform guide](https://cynaptics-iitindore.vercel.app/induction/guide):
-   ```
+   ```bash
    cynaptics login
    cynaptics init
    cynaptics submit ./submission
