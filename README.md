@@ -1,33 +1,34 @@
-<p align="center">
-  <img src="assets/cynaptics_logo.jpg" alt="Cynaptics Club, IIT Indore" width="170">
-</p>
+<img src="assets/banner.svg" alt="Cynaptics Inductions" width="100%">
 
-<h1 align="center">Cynaptics Induction</h1>
+Inductions for **Cynaptics**, the AI/ML club of IIT Indore. There are two tasks with a round of interviews in between, and every participant gets a mentor.
 
-<p align="center"><b>Cynaptics Club, IIT Indore</b></p>
+**[Overview](https://cynaptics-iitindore.vercel.app/induction)** · **[Guide](https://cynaptics-iitindore.vercel.app/induction/guide)** · **[Submit](https://cynaptics-iitindore.vercel.app/induction/submit)** · **[Leaderboard](https://cynaptics-iitindore.vercel.app/induction/leaderboard)**
 
----
+## Task 1: Campus Location Classification
 
-## Task
+Build a model that identifies which of 26 IIT Indore campus locations a photograph shows. Only CNN-based architectures are allowed, trained from scratch.
 
-**[Campus Location Classification](Problem_Statement.md)**: build a model, trained from scratch, that identifies which of 26 IIT Indore campus locations a photograph shows.
+- [Problem statement](Problem_Statement.md): rules, evaluation and submission format
+- [Starter dataset](https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027): labelled campus photographs, on Hugging Face
+- [Starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip): submission template and local checker
 
-The full problem statement, rules, evaluation and submission guidelines are in [`Problem_Statement.md`](Problem_Statement.md).
+## Task 2: Live Bin Picking
 
-## Induction Platform
+Shortlisted participants form teams of 4 and build a live vision pipeline for our in-house Addverb Syncro 5 cobot. Details will be revealed after Task 1.
 
-The starter kit, submission guide, submission portal and leaderboard are all on the **[Cynaptics induction platform](https://cynaptics-iitindore.vercel.app/induction)**.
+## Timeline
 
-[Overview](https://cynaptics-iitindore.vercel.app/induction) · [Guide](https://cynaptics-iitindore.vercel.app/induction/guide) · [Submit](https://cynaptics-iitindore.vercel.app/induction/submit) · [Leaderboard](https://cynaptics-iitindore.vercel.app/induction/leaderboard)
+| Stage | Date |
+| :--- | :--- |
+| Registration opens, Task 1 starts | 27th December |
+| Task 1 deadline | 12th January, EOD |
+| Interviews | 13th January |
+| Task 2 shortlist announced | 13th January, EOD |
+| Task 2 starts | TBD |
 
-## Starter Dataset
+## Learning resources
 
-The labelled starter dataset is available on Hugging Face:
-**[Kedar-15418/Cynaptics_Spring_Inductions_2027](https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027)**
+New to AI and machine learning? These are optional and not required for the task.
 
-## Learning Resources
-
-If you are new to AI and machine learning, the following resources are a good place to start. They are optional and not required for the task.
-
-- **[AI and Machine Learning: A Guided Roadmap](resources/aiml-roadmap.pdf):** a five-level study path from Python basics to training neural networks in PyTorch, with recommended videos, exercises and further reading for each level.
-- **[AI Engineering from Scratch](https://aiengineeringfromscratch.com/):** a roadmap covering most of the essential topics you will encounter in AI engineering.
+- [AI and Machine Learning: A Guided Roadmap](resources/aiml-roadmap.pdf): a five-level study path from Python basics to training neural networks in PyTorch
+- [AI Engineering from Scratch](https://aiengineeringfromscratch.com/): a roadmap covering most of the essential topics in AI engineering
