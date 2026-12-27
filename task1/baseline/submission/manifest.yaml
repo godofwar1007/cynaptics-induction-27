@@ -1,0 +1,5 @@
+schema_version: 1
+framework: pytorch
+weights: weights/model.pt
+input_size: [64, 64]
+description: Baseline example. A three-layer CNN trained from scratch on the starter dataset at 64x64.

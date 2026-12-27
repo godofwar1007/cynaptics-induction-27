@@ -1,0 +1,4 @@
+data/
+submission/weights/
+__pycache__/
+check_report.json

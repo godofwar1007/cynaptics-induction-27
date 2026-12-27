@@ -38,6 +38,8 @@ The following resources will be provided for this task:
 
 - **Starter kit:** A template submission package and a local checker to test your submission format before you submit (see [Section 7](#7-submission-guidelines)). It can be downloaded from the [induction platform](https://cynaptics-iitindore.vercel.app/induction).
 
+- **Baseline example:** A small working example of the whole flow, in [`baseline/`](baseline/README.md). It pulls the starter dataset from Hugging Face, trains a very small CNN from scratch and produces a submission package in the required format.
+
 A **hidden test set** will be retained by the organisers for evaluation and will not be shared with participants.
 
 ## 3. Location Labels and Prediction Format

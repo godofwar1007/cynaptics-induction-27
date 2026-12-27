@@ -11,6 +11,7 @@ Build a model that identifies which of 26 IIT Indore campus locations a photogra
 - [Problem statement](task1/README.md): rules, evaluation and submission format
 - [Starter dataset](https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027): labelled campus photographs, on Hugging Face
 - [Starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip): submission template and local checker
+- [Baseline example](task1/baseline/README.md): the whole flow end to end with a very small CNN, from the dataset to a submission package
 
 ## Task 2: Live Bin Picking
 
