@@ -6,7 +6,9 @@ Inductions for **Cynaptics**, the AI/ML club of IIT Indore. There are two tasks 
 
 ## Register
 
-Fill in the **[registration form](https://docs.google.com/forms/d/e/1FAIpQLScvM6eZsH67gT3s2j0985nOLGxE8AyOBCrE0AvL_JIromtauw/viewform)** to take part. You will need a Discord ID. After you register, we will add you to our Discord server and assign you a mentor.
+Fill in the **[registration form](https://docs.google.com/forms/d/e/1FAIpQLScvM6eZsH67gT3s2j0985nOLGxE8AyOBCrE0AvL_JIromtauw/viewform)** using your **iiti.ac.in** Google account. You will also need a Discord account.
+
+After you submit the form, **open the link on its confirmation page** and continue with the Discord account you entered. This adds you to our Discord server and your mentor's group.
 
 ## Task 1: Campus Location Classification
 

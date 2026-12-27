@@ -181,10 +181,19 @@ class Predictor:
 ### Before you submit
 
 1. Download and extract the [starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip) from the [induction platform](https://cynaptics-iitindore.vercel.app/induction).
-2. Run the checker on your submission folder, and again on the final zip:
+2. Run the checker on your submission folder, and again on the final zip. Set the campus labels first, otherwise the checker uses its three sample labels and a correct package fails with `UNKNOWN_LABEL`:
    ```bash
+   export CLASSES='[
+   "abhinandan_bhawan","athletic_track","campus_temple",
+   "central_dining_hall","central_workshop","citc","cricket_ground",
+   "ev_shed","guest_house","health_centre","hostel","kendriya_vidyalaya",
+   "lake","lhc","lrc","main_gate","mandapam","nalanda","outdoor_courts",
+   "outlets","pod","shaded_walkway","sic","sports_complex",
+   "suvidha_bhawan","swimming_pool"]'
    python check_submission.py submission
    ```
+   On Windows, use PowerShell and replace `export CLASSES=` with `$env:CLASSES =`.
+
    The checker tests the package format, the `Predictor` interface, and estimated memory and run time on your CPU. A passing check does not guarantee a score; your official result comes from the hidden GPU evaluation.
 3. Submit through the platform, or from the terminal after installing the `cynaptics` CLI as described in the [platform guide](https://cynaptics-iitindore.vercel.app/induction/guide):
    ```bash
