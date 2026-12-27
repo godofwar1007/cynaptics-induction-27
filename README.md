@@ -26,10 +26,13 @@ Shortlisted participants form teams of 4 and build a live vision pipeline for ou
 | Stage | Date |
 | :--- | :--- |
 | Registration opens, Task 1 starts | 27th December |
+| Leaderboard goes live | 4th January |
 | Task 1 deadline | 12th January, EOD |
 | Interviews | 13th January |
 | Task 2 shortlist announced | 13th January, EOD |
 | Task 2 starts | TBD |
+
+The leaderboard opens about a week in, so there is time to learn and experiment before the competition picks up.
 
 ## Learning resources
 
