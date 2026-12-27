@@ -1,4 +1,4 @@
-<img src="../../assets/task1-banner.svg" alt="Task 1: Campus Location Classification" width="100%">
+<img src="../../assets/task1-baseline-banner.svg" alt="Task 1 baseline: Campus Location Classification" width="100%">
 
 <p align="center">
   <a href="https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027"><img src="../../assets/buttons/dataset.svg" alt="Starter dataset" width="19%"></a>
