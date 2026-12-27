@@ -1,10 +1,32 @@
-# Task 1 baseline example
+<img src="../../assets/task1-banner.svg" alt="Task 1: Campus Location Classification" width="100%">
+
+<p align="center">
+  <a href="https://huggingface.co/datasets/Kedar-15418/Cynaptics_Spring_Inductions_2027"><img src="../../assets/buttons/dataset.svg" alt="Starter dataset" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip"><img src="../../assets/buttons/starter-kit.svg" alt="Starter kit" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/guide"><img src="../../assets/buttons/guide.svg" alt="Guide" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/submit"><img src="../../assets/buttons/submit.svg" alt="Submit" width="19%"></a>
+  <a href="https://cynaptics-iitindore.vercel.app/induction/leaderboard"><img src="../../assets/buttons/leaderboard.svg" alt="Leaderboard" width="19%"></a>
+</p>
+
+**Baseline example** · [Problem statement](../README.md) · [All inductions](../../README.md)
+
+## 1. Overview
 
 A complete, working example of Task 1 from start to finish. It pulls the starter dataset from the Hugging Face Hub, prepares the images, trains a very small CNN from scratch, and produces a submission package that follows the contract in [Section 7 of the problem statement](../README.md#7-submission-guidelines).
 
-The model is deliberately tiny and scores poorly: about 25% on its own validation split after 20 epochs. The example exists to show how the pieces connect, so that you can spend your time on the data and the model. The organiser baseline is allowed as a starting point for your own work.
+<table>
+<tr>
+<td>
 
-## Run it
+<img src="../../assets/labels/important.svg" alt="Important" height="32">
+
+The model is deliberately tiny and scores poorly: about **25%** on its own validation split after 20 epochs. The example exists to show how the pieces connect, so that you can spend your time on the data and the model. The organiser baseline is allowed as a starting point for your own work.
+
+</td>
+</tr>
+</table>
+
+## 2. Running the Example
 
 Use Python 3.12, the version the evaluation server runs.
 
@@ -18,7 +40,7 @@ python train.py
 
 The first run downloads the dataset (221 images, about 92 MB) into `data/`. Training takes two to three minutes on a laptop CPU. Use `--epochs` to change the number of epochs and `--device` to choose the device.
 
-## What happens
+## 3. The Four Stages
 
 `train.py` runs four stages in order, and each stage is one function.
 
@@ -30,7 +52,7 @@ The first run downloads the dataset (221 images, about 92 MB) into `data/`. Trai
 
 **4. Assemble.** `assemble` saves the weights to `submission/weights/model.pt`. It then loads the package the way the server does, through `Predictor(weights_dir, device)`, calls `predict` on the validation images, and checks that it returns exactly one valid label per image.
 
-## The package
+## 4. The Submission Package
 
 ```text
 submission/
@@ -45,11 +67,23 @@ submission/
 
 `src/model.py` is used by both `train.py` and `predictor.py`. Keeping the preprocessing in one place means an image is prepared the same way during training and during evaluation. A mismatch here is a common cause of a model that validates well and scores badly.
 
-## Check it before you submit
+## 5. Before You Submit
 
-Run the checker from the [starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip) on the `submission` folder. The checker's demo uses three colour classes, so pass the real labels through `CLASSES`. `train.py` prints the full command, with all 26 labels filled in, when it finishes.
+Run the checker from the [starter kit](https://cynaptics-iitindore.vercel.app/induction/student/starter_kit.zip) on the `submission` folder. `train.py` prints the full command, with all 26 labels filled in, when it finishes.
 
-## Where to go from here
+<table>
+<tr>
+<td>
+
+<img src="../../assets/labels/warning.svg" alt="Warning" height="32">
+
+The checker's demo uses three colour classes. Pass the real labels through `CLASSES`, as the printed command does. Without it, a correct package fails the check with `UNKNOWN_LABEL`.
+
+</td>
+</tr>
+</table>
+
+## 6. Next Steps
 
 - Collect more data. Several classes in the starter dataset have one to three images.
 - Look at validation accuracy per class and at the images the model gets wrong.
