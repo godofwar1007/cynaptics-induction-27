@@ -31,4 +31,4 @@ Shortlisted participants form teams of 4 and build a live vision pipeline for ou
 New to AI and machine learning? These are optional and not required for the task.
 
 - [AI and Machine Learning: A Guided Roadmap](resources/aiml-roadmap.pdf): a five-level study path from Python basics to training neural networks in PyTorch
-- [AI Engineering from Scratch](https://aiengineeringfromscratch.com/): a roadmap covering most of the essential topics in AI engineering
+- [AI Engineering from Scratch](https://aiengineeringfromscratch.com/): a roadmap covering most of the essential topics in AI engineering 
