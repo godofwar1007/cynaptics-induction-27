@@ -4,6 +4,10 @@ Inductions for **Cynaptics**, the AI/ML club of IIT Indore. There are two tasks 
 
 **[Overview](https://cynaptics-iitindore.vercel.app/induction)** · **[Guide](https://cynaptics-iitindore.vercel.app/induction/guide)** · **[Submit](https://cynaptics-iitindore.vercel.app/induction/submit)** · **[Leaderboard](https://cynaptics-iitindore.vercel.app/induction/leaderboard)**
 
+## Register
+
+Fill in the **[registration form](https://docs.google.com/forms/d/e/1FAIpQLScvM6eZsH67gT3s2j0985nOLGxE8AyOBCrE0AvL_JIromtauw/viewform)** to take part. You will need a Discord ID. After you register, we will add you to our Discord server and assign you a mentor.
+
 ## Task 1: Campus Location Classification
 
 Build a model that identifies which of 26 IIT Indore campus locations a photograph shows. Only CNN-based architectures are allowed, trained from scratch.
