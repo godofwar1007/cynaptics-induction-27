@@ -32,8 +32,6 @@ Shortlisted participants form teams of 4 and build a live vision pipeline for ou
 | Task 2 shortlist announced | 13th January, EOD |
 | Task 2 starts | TBD |
 
-The leaderboard opens about a week in, so there is time to learn and experiment before the competition picks up.
-
 ## Learning resources
 
 New to AI and machine learning? These are optional and not required for the task.

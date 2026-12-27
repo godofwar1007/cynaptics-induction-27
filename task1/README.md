@@ -117,6 +117,8 @@ If `predict` returns a label that is not one of the classes, or a list whose len
 
 ### Leaderboard
 
+The leaderboard goes live on 4th January, so there is time to learn and experiment before the competition picks up.
+
 - The leaderboard shows your best-scoring accepted submission.
 - Avoid tuning your model to the leaderboard; use your own validation split for model selection.
 
